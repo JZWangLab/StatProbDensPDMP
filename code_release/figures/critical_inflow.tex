@@ -1,0 +1,37 @@
+% From the manuscript directory: pdflatex -output-directory=figures figures/critical_inflow.tex
+\documentclass[11pt,border=1bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\input{figures/plot_styles}
+\begin{document}
+\begin{minipage}{152mm}\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  paperaxis,group style={group size=2 by 1,horizontal sep=16mm},
+  width=.389\linewidth,height=35mm,xmin=2,xmax=28,xtick={2,8,14,20,26},
+  xlabel={$t=\log(1/h)$}
+]
+\nextgroupplot[title={(a) Positive inflow trace}, ylabel={Mode density},
+  ymin=0,ymax=7.6,ytick={0,2,4,6}]
+\addplot[firstmode,leftside] table[x=t,y=posL1]{figures/inflow.dat};
+\addplot[firstmode,rightside] table[x=t,y=posR1]{figures/inflow.dat};
+\addplot[secondmode,leftside] table[x=t,y=posL2]{figures/inflow.dat};
+\addplot[secondmode,rightside] table[x=t,y=posR2]{figures/inflow.dat};
+\nextgroupplot[title={(b) Vanishing inflow trace},ymin=0,ymax=.174,
+  ytick={0,.04,.08,.12,.16},yticklabel style={/pgf/number format/fixed}]
+\addplot[firstmode,leftside] table[x=t,y=zeroL1]{figures/inflow.dat};
+\addplot[firstmode,rightside] table[x=t,y=zeroR1]{figures/inflow.dat};
+\addplot[secondmode,leftside] table[x=t,y=zeroL2]{figures/inflow.dat};
+\addplot[secondmode,rightside] table[x=t,y=zeroR2]{figures/inflow.dat};
+\end{groupplot}
+\end{tikzpicture}
+
+\smallskip
+{\footnotesize
+\plotkey{firstmode,leftside}{Mode 1, left}\quad
+\plotkey{firstmode,rightside}{Mode 1, right}\quad
+\plotkey{secondmode,leftside}{Mode 2, left}\quad
+\plotkey{secondmode,rightside}{Mode 2, right}\par}
+\end{minipage}
+\end{document}

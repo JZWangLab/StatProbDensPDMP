@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{174F74}
+\definecolor{amber}{HTML}{AE5C16}
+\definecolor{green}{HTML}{247163}
+\definecolor{purple}{HTML}{764A87}
+\newcommand{\drawmode}[4]{
+  \addplot[#2,#3,thick,no marks] table[x=x,y=#1]{figures/profile_1.dat};
+  \addlegendentry{\(p_{#4}\)}
+  \addplot[#2,#3,thick,no marks,forget plot] table[x=x,y=#1]{figures/profile_2.dat};
+}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.18cm},
+    width=7.2cm,height=5.7cm,scale only axis=false,
+    xmin=-1,xmax=1,xtick={-1,-.5,0,.5,1},
+    xlabel={Position \(x\)},axis lines=left,
+    tick label style={font=\small},title style={font=\bfseries\small},
+    ylabel style={font=\small},xlabel style={font=\small},
+    ymajorgrids,grid style={gray!15},
+    legend style={draw=none,fill=white,font=\small,at={(.02,.98)},anchor=north west,
+    cells={anchor=west}},legend columns=1]
+\nextgroupplot[title={(a) Joint stationary densities},ylabel={Density},
+    ymin=0,ymax=2.55,ytick={0,.5,1,1.5,2,2.5}]
+\drawmode{p1}{navy}{solid}{1}
+\drawmode{p2}{amber}{dashed}{2}
+\drawmode{p3}{green}{dashdotted}{3}
+\drawmode{p4}{purple}{dotted}{4}
+\nextgroupplot[title={(b) Cumulative stationary probability},
+    ylabel={\(P(X\leq x)\)},ymin=0,ymax=1.04,ytick={0,.25,.5,.75,1}]
+\addplot[navy,thick,no marks] table[x=x,y=cdf]{figures/profile_1.dat};
+\addplot[navy,thick,no marks] table[x=x,y=cdf]{figures/profile_2.dat};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

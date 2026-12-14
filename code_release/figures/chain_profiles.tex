@@ -1,0 +1,60 @@
+% From the manuscript directory: pdflatex -output-directory=figures figures/chain_profiles.tex
+\documentclass[11pt,border=1bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\input{figures/plot_styles}
+\begin{document}
+\begin{minipage}{152mm}\centering
+\begin{tikzpicture}[
+  font=\small, >={Stealth[length=1.55mm]}, edge/.style={->,black!75,semithick},
+  mode/.style={draw,circle,semithick,minimum size=6.1mm,inner sep=0pt},
+  lab/.style={font=\footnotesize,fill=white,inner sep=1.2pt}
+]
+\node[mode] (plus) at (0,.53) {$+$};
+\node[mode] (minus) at (0,-.53) {$-$};
+\node[mode,plotblue] (one) at (2.2,0) {$1$};
+\node[mode,plotorange] (two) at (4,0) {$2$};
+\node[mode,plotteal] (three) at (5.8,0) {$3$};
+\draw[edge,<->] (plus) --node[lab,left=2pt] {$1$} (minus);
+\draw[edge] (plus) --node[lab,above] {$1$} (one);
+\draw[edge] (minus) --node[lab,below] {$1$} (one);
+\draw[edge] (one) --node[lab,above] {$\lambda$} (two);
+\draw[edge] (two) --node[lab,above] {$\lambda$} (three);
+\draw[edge,rounded corners=3pt] (three.north) -- (5.8,1.05)
+  --node[lab] {$\lambda/2$} (0,1.05) -- (plus.north);
+\draw[edge,rounded corners=3pt] (three.south) -- (5.8,-1.05)
+  --node[lab] {$\lambda/2$} (0,-1.05) -- (minus.south);
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}
+\begin{groupplot}[
+  paperaxis,group style={group size=3 by 1,horizontal sep=12mm},
+  width=.235\linewidth,height=32mm,xmode=log,ymode=log,
+  xmin=2,xmax=123,xtick={2,10,50,120},xticklabels={2,10,50,120},
+  xlabel={$t=\log(1/h)$},minor x tick num=0,minor y tick num=0
+]
+\nextgroupplot[title={(a) $\lambda=0.7$},ylabel={$h^{1-\lambda}p_j/g_*$},
+  ymin=.15,ymax=2e4,ytick={1,100,10000}]
+\addplot[chainone] table[x=t,y=low1]{figures/chain.dat};
+\addplot[chaintwo] table[x=t,y=low2]{figures/chain.dat};
+\addplot[chainthree] table[x=t,y=low3]{figures/chain.dat};
+\nextgroupplot[title={(b) $\lambda=1$},ylabel={$p_j/g_*$},
+  ymin=.3,ymax=6e5,ytick={1,100,10000,1e5}]
+\addplot[chainone] table[x=t,y=crit1]{figures/chain.dat};
+\addplot[chaintwo] table[x=t,y=crit2]{figures/chain.dat};
+\addplot[chainthree] table[x=t,y=crit3]{figures/chain.dat};
+\nextgroupplot[title={(c) $\lambda=1.5$},ylabel={$p_j/g_*$},
+  ymin=.55,ymax=25,ytick={1,2,6,18},yticklabels={1,2,6,18}]
+\addplot[chainone] table[x=t,y=high1]{figures/chain.dat};
+\addplot[chaintwo] table[x=t,y=high2]{figures/chain.dat};
+\addplot[chainthree] table[x=t,y=high3]{figures/chain.dat};
+\end{groupplot}
+\end{tikzpicture}
+
+\smallskip
+{\footnotesize\plotkey{chainone}{Mode 1}\qquad
+\plotkey{chaintwo}{Mode 2}\qquad\plotkey{chainthree}{Mode 3}\par}
+\end{minipage}
+\end{document}

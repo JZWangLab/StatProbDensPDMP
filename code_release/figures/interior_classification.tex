@@ -1,0 +1,50 @@
+% From the manuscript directory: pdflatex -output-directory=figures figures/interior_classification.tex
+\documentclass[11pt,border=2bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\input{figures/plot_styles}
+% x is the plotting parameter t=log(h_0/h); the signed horizontal coordinate is +/-exp(-t).
+\newcommand{\sidecurves}[2]{%
+  \addplot[plotblue,solid,domain=0:9,samples=130] ({-exp(-x)},{#1});
+  \addplot[plotorange,dashed,domain=0:9,samples=130] ({exp(-x)},{#2});
+}
+\newcommand{\limitat}[2]{%
+  \addplot[only marks,mark=o,mark size=2.2pt,mark options={solid,draw=#2,fill=white}]
+    coordinates {(0,#1)};
+}
+\begin{document}
+\begin{minipage}{152mm}\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  paperaxis,group style={group size=3 by 2,horizontal sep=9mm,vertical sep=15mm},
+  width=38mm,height=26mm,xmin=-1,xmax=1,ymin=-.15,ymax=3.6,
+  xtick={-1,0,1},ytick={0,1,2,3},axis lines=box,
+  tick pos=left,tick align=outside,xticklabel style={font=\footnotesize},
+  title style={align=center,font=\small},ylabel style={font=\small},
+  every axis plot/.append style={line width=1.05pt},
+  extra x ticks={0},extra x tick labels={},
+  extra x tick style={grid=major,grid style={black!40,densely dotted}}
+]
+\nextgroupplot[title={\(\rho<1\)\\Power peak},ylabel={\(g_0\ne0\)}]
+  \sidecurves{1.5*exp(x/2)-1}{2.5*exp(x/2)-1}
+\nextgroupplot[title={\(\rho=1\)\\Logarithmic peak}]
+  \sidecurves{.5+.5*x}{1.5+.5*x}
+\nextgroupplot[title={\(\rho>1\)\\Common positive limit}]
+  \sidecurves{1-.5*exp(-x/2)}{1+.5*exp(-x/2)}
+  \limitat{1}{black}
+\nextgroupplot[title={Power peak},ylabel={\(g_0=0\)}]
+  \sidecurves{.5*exp(x/2)}{1.5*exp(x/2)}
+\nextgroupplot[title={Finite positive limits}]
+  \sidecurves{.5}{1.5}
+  \limitat{.5}{plotblue}\limitat{1.5}{plotorange}
+\nextgroupplot[title={Common zero limit}]
+  \sidecurves{.5*exp(-x/2)}{1.5*exp(-x/2)}
+  \limitat{0}{black}
+\end{groupplot}
+\end{tikzpicture}
+
+\smallskip
+{\small Signed position \(x/h_0\)\qquad
+\plotkey{plotblue,solid}{Left side}\qquad\plotkey{plotorange,dashed}{Right side}\par}
+\end{minipage}
+\end{document}
